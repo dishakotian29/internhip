@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Internship Eligibility Checker</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+
+        button {
+            padding: 10px;
+            margin-top: 10px;
+            width: 100%;
+            background: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Internship Checker</h2>
+
+    <input type="number" id="cgpa" placeholder="Enter CGPA">
+    <input type="number" id="attendance" placeholder="Enter Attendance (%)">
+    <input type="text" id="backlog" placeholder="Backlogs? (yes/no)">
+
+    <button onclick="checkEligibility()">Check Eligibility</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function checkEligibility() {
+    let cgpa = parseFloat(document.getElementById("cgpa").value);
+    let attendance = parseFloat(document.getElementById("attendance").value);
+    let backlog = document.getElementById("backlog").value.toLowerCase();
+
+    let result = document.getElementById("result");
+
+    if (isNaN(cgpa) || isNaN(attendance) || backlog === "") {
+        result.innerHTML = "⚠️ Enter valid inputs!";
+        result.style.color = "orange";
+        return;
+    }
+
+    if (cgpa >= 7 && attendance >= 75 && backlog === "no") {
+        result.innerHTML = "✅ Eligible for Internship";
+        result.style.color = "green";
+    } else {
+        result.innerHTML = "❌ Not Eligible";
+        result.style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>
